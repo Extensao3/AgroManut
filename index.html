@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AgroManut — Sistema de gestão de manutenção de máquinas agrícolas." />
+  <title>AgroManut · Gestão de Manutenção Agrícola</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚜</text></svg>" />
+</head>
+<body>
+  <!-- =========================================================
+       LAYOUT ADMINISTRATIVO (SPA)
+       - Sidebar recolhível
+       - Header superior
+       - Área de conteúdo dinâmica (#view)
+       ========================================================= -->
+  <div class="layout" id="layout">
+
+    <!-- ====================== SIDEBAR ====================== -->
+    <aside class="sidebar" id="sidebar" aria-label="Menu principal">
+      <div class="sidebar__brand">
+        <div class="brand__logo" aria-hidden="true">🚜</div>
+        <div class="brand__text">
+          <span class="brand__name">AgroManut</span>
+          <span class="brand__tag">Gestão de Frota</span>
+        </div>
+      </div>
+
+      <nav class="sidebar__nav" id="nav">
+        <a class="nav__item" href="#/dashboard" data-route="dashboard">
+          <svg viewBox="0 0 24 24" class="nav__icon"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
+          <span class="nav__label">Dashboard</span>
+        </a>
+        <a class="nav__item" href="#/maquinas" data-route="maquinas">
+          <svg viewBox="0 0 24 24" class="nav__icon"><path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5l-3-4zM6 18.5A1.5 1.5 0 1 1 7.5 17 1.5 1.5 0 0 1 6 18.5zm12 0A1.5 1.5 0 1 1 19.5 17 1.5 1.5 0 0 1 18 18.5zm1-6.5h-2V9.5h1.5l1.96 2.5z"/></svg>
+          <span class="nav__label">Máquinas</span>
+        </a>
+        <a class="nav__item" href="#/manutencoes" data-route="manutencoes">
+          <svg viewBox="0 0 24 24" class="nav__icon"><path d="M22.7 19l-9.1-9.1a5.5 5.5 0 0 0-6.4-7.1l3.5 3.5-2.8 2.8-3.5-3.5A5.5 5.5 0 0 0 11.5 18l9.1 9.1z" transform="translate(0 -2)"/><path d="M14.7 12.9l-1.4 1.4 7 7 1.4-1.4z"/></svg>
+          <span class="nav__label">Manutenções</span>
+        </a>
+        <a class="nav__item" href="#/historico" data-route="historico">
+          <svg viewBox="0 0 24 24" class="nav__icon"><path d="M13 3a9 9 0 0 0-9 9H1l3.9 3.9.1.1L9 12H6a7 7 0 1 1 7 7 6.9 6.9 0 0 1-4.9-2L6.7 18.4A9 9 0 1 0 13 3zm-1 5v5l4.3 2.5.7-1.2-3.5-2.1V8z"/></svg>
+          <span class="nav__label">Histórico</span>
+        </a>
+        <a class="nav__item" href="#/relatorios" data-route="relatorios">
+          <svg viewBox="0 0 24 24" class="nav__icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg>
+          <span class="nav__label">Relatórios</span>
+        </a>
+      </nav>
+
+      <div class="sidebar__footer">
+        <div class="plan-card">
+          <span class="plan-card__label">Plano</span>
+          <span class="plan-card__name">Fazenda</span>
+          <div class="plan-card__bar"><span style="width:62%"></span></div>
+          <span class="plan-card__hint">15 de 24 máquinas ativas</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Backdrop para sidebar em telas pequenas -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ====================== ÁREA PRINCIPAL ====================== -->
+    <div class="main">
+      <!-- ====================== HEADER ====================== -->
+      <header class="header">
+        <button class="icon-btn" id="menuToggle" title="Recolher menu" aria-label="Recolher menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3zM3 11h18v2H3zM3 16h18v2H3z"/></svg>
+        </button>
+
+        <div class="header__title">
+          <h1 id="pageTitle">Dashboard</h1>
+          <span class="breadcrumb" id="breadcrumb">Início / Dashboard</span>
+        </div>
+
+        <div class="header__search">
+          <svg viewBox="0 0 24 24" class="search__icon"><path d="M15.5 14h-.79l-.28-.27a6.5 6.5 0 1 0-.7.7l.27.28v.79l5 4.99L20.49 19zm-6 0A4.5 4.5 0 1 1 14 9.5 4.49 4.49 0 0 1 9.5 14z"/></svg>
+          <input type="search" id="globalSearch" placeholder="Buscar máquinas, manutenções..." autocomplete="off" />
+          <div class="search__results" id="searchResults"></div>
+        </div>
+
+        <div class="header__actions">
+          <button class="icon-btn header__bell" id="bellBtn" title="Alertas de manutenção" aria-label="Alertas">
+            <svg viewBox="0 0 24 24"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6v-5a6 6 0 0 0-5-5.91V4a1 1 0 0 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>
+            <span class="badge-dot" id="bellBadge">0</span>
+          </button>
+          <div class="user-chip" id="userChip">
+            <div class="avatar">AC</div>
+            <div class="user-chip__info">
+              <span class="user-chip__name">Alexssander Castro</span>
+              <span class="user-chip__role">Gestor de Frota</span>
+            </div>
+            <svg viewBox="0 0 24 24" class="user-chip__caret"><path d="M7 10l5 5 5-5z"/></svg>
+          </div>
+        </div>
+      </header>
+
+      <!-- ====================== CONTEÚDO DINÂMICO ====================== -->
+      <main class="content" id="view" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <!-- Raízes para overlays -->
+  <div id="modal-root"></div>
+  <div id="toast-root" class="toast-root"></div>
+
+  <!-- Overlay de carregamento simulado -->
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="spinner"></div>
+    <span id="loadingText">Processando...</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
